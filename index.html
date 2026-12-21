@@ -39,12 +39,10 @@
       color: #0f172a;
       -webkit-tap-highlight-color: transparent;
     }
-    /* Custom scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
 
-    /* Print Styles for Thermal Receipt (58mm & 80mm toggleable) */
     @media print {
       body * { visibility: hidden; }
       #print-area, #print-area * { visibility: visible; }
@@ -114,7 +112,6 @@
     <!-- ===================== TAB 1: CAJA (POS) ===================== -->
     <section id="sec-caja" class="tab-section space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <!-- Left / Top on mobile: Search Bar + On-Demand Results ONLY -->
         <div class="lg:col-span-7 flex flex-col gap-3">
           <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sticky top-[68px] z-20">
             <div class="relative flex items-center" id="pos-combobox-wrapper">
@@ -144,13 +141,10 @@
                 <i data-lucide="scan-barcode" class="w-4 h-4"></i>
               </button>
 
-              <!-- Visual Basic–style Floating Auto-Complete ComboBox Dropdown -->
               <div
                 id="pos-combobox-dropdown"
                 class="hidden absolute left-0 right-0 top-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl z-40 max-h-[60vh] overflow-y-auto divide-y divide-slate-100"
-              >
-                <!-- Rendered dynamically as you type -->
-              </div>
+              ></div>
             </div>
             <p class="text-[11px] text-slate-500 mt-1.5 flex items-center justify-between">
               <span>ComboBox instantáneo: escribe o escanea (<strong>Enter</strong> agrega 1 und).</span>
@@ -158,13 +152,9 @@
             </p>
           </div>
 
-          <!-- Dynamic Search Results Area (Hidden catalog when empty!) -->
-          <div id="pos-product-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <!-- Rendered by JS -->
-          </div>
+          <div id="pos-product-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </div>
 
-        <!-- Right / Below search on mobile: Active Ticket / Cart -->
         <div class="lg:col-span-5" id="cart-panel">
           <div class="bg-white rounded-2xl shadow-sm border border-slate-200 lg:sticky lg:top-[84px] flex flex-col">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between">
@@ -178,12 +168,8 @@
               </button>
             </div>
 
-            <!-- Cart Items -->
-            <div id="cart-items" class="p-3 flex-1 overflow-y-auto space-y-2 max-h-[340px] min-h-[120px]">
-              <!-- Rendered by JS -->
-            </div>
+            <div id="cart-items" class="p-3 flex-1 overflow-y-auto space-y-2 max-h-[340px] min-h-[120px]"></div>
 
-            <!-- Checkout Footer -->
             <div class="p-4 border-t border-slate-100 bg-slate-50/70 rounded-b-2xl space-y-3">
               <input
                 type="text"
@@ -218,6 +204,7 @@
 
               <button
                 onclick="completeSale()"
+                title="Cierra la venta actual, descuenta el stock por FEFO (lo primero en vencer sale primero) y genera el ticket térmico."
                 class="w-full bg-brand-700 hover:bg-brand-800 active:scale-[0.99] text-white font-bold py-3.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-base"
               >
                 <i data-lucide="check-circle-2" class="w-5 h-5"></i>
@@ -238,13 +225,13 @@
         </div>
         <button
           onclick="openBatchModal()"
+          title="Registra la entrada de un nuevo lote con su proveedor, N° de factura, fecha de vencimiento y cantidad."
           class="bg-brand-700 hover:bg-brand-800 text-white font-semibold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-sm"
         >
           <i data-lucide="plus-circle" class="w-4 h-4"></i> + Ingresar Lote
         </button>
       </div>
 
-      <!-- Summary KPI Badges -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div class="bg-red-50 border border-red-200 p-3.5 rounded-2xl flex items-center justify-between">
           <div>
@@ -276,7 +263,6 @@
         </div>
       </div>
 
-      <!-- Filter Buttons -->
       <div class="flex flex-wrap gap-2">
         <button onclick="setInvFilter('todos')" id="invf-todos" class="inv-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition bg-brand-700 text-white">Todos</button>
         <button onclick="setInvFilter('critico')" id="invf-critico" class="inv-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition bg-white text-slate-700 border border-slate-200">🔴 ≤30 días / Vencidos</button>
@@ -285,10 +271,7 @@
         <button onclick="setInvFilter('bajo')" id="invf-bajo" class="inv-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition bg-white text-slate-700 border border-slate-200">⚠️ Stock bajo</button>
       </div>
 
-      <!-- Batches List -->
-      <div id="inv-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <!-- Rendered by JS -->
-      </div>
+      <div id="inv-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </section>
 
     <!-- ===================== TAB 3: PRODUCTOS ===================== -->
@@ -299,17 +282,17 @@
           <p class="text-xs text-slate-500">Gestiona precios fraccionados y carga masiva por CSV.</p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button onclick="confirmResetDemo()" class="bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5 border border-amber-200">
+          <button onclick="confirmResetDemo()" title="Borra los datos actuales y restaura los 8 medicamentos de ejemplo para hacer pruebas del sistema." class="bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5 border border-amber-200">
             <i data-lucide="database" class="w-4 h-4"></i> Cargar datos de prueba
           </button>
-          <button onclick="exportProductsCSV()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
+          <button onclick="exportProductsCSV()" title="Descarga todo tu catálogo de productos en un archivo CSV compatible con Excel para respaldo o edición." class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
             <i data-lucide="download" class="w-4 h-4"></i> Exportar CSV
           </button>
-          <label class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5 cursor-pointer">
+          <label title="Carga varios productos de golpe desde un archivo CSV (Excel) siguiendo el formato de columnas." class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5 cursor-pointer">
             <i data-lucide="upload" class="w-4 h-4"></i> Importar CSV
             <input type="file" accept=".csv" class="hidden" onchange="importProductsCSV(event)" />
           </label>
-          <button onclick="openProductModal()" class="bg-brand-700 hover:bg-brand-800 text-white font-semibold px-4 py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow-sm">
+          <button onclick="openProductModal()" title="Abre el formulario para registrar un nuevo medicamento manualmente con precios por caja, blíster y unidad." class="bg-brand-700 hover:bg-brand-800 text-white font-semibold px-4 py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow-sm">
             <i data-lucide="plus" class="w-4 h-4"></i> + Agregar Nuevo Medicamento
           </button>
         </div>
@@ -336,9 +319,7 @@
                 <th class="px-4 py-3 text-right">Acciones</th>
               </tr>
             </thead>
-            <tbody id="prod-table-body" class="divide-y divide-slate-100">
-              <!-- Rendered by JS -->
-            </tbody>
+            <tbody id="prod-table-body" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
       </div>
@@ -348,18 +329,18 @@
     <section id="sec-corte" class="tab-section hidden space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
         <div>
-          <h2 class="text-lg font-extrabold text-slate-800">Corte de Caja y Respaldo</h2>
+          <h2 class="text-lg font-extrabold text-slate-800">Corte de Caja y Reportes</h2>
           <p class="text-xs text-slate-500" id="corte-date-label">Hoy</p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button onclick="downloadBackupJSON()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
+          <button onclick="downloadBackupJSON()" title="Descarga una copia de seguridad completa (productos, lotes, ventas e ingresos) en formato JSON." class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
             <i data-lucide="download-cloud" class="w-4 h-4"></i> Respaldo JSON
           </button>
-          <label class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5 cursor-pointer">
+          <label title="Restaura productos, lotes, ventas e ingresos desde un archivo de respaldo JSON descargado anteriormente." class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5 cursor-pointer">
             <i data-lucide="upload-cloud" class="w-4 h-4"></i> Restaurar JSON
             <input type="file" accept=".json" class="hidden" onchange="restoreBackupJSON(event)" />
           </label>
-          <button onclick="confirmResetDemo()" class="bg-red-50 hover:bg-red-100 text-red-700 font-semibold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
+          <button onclick="confirmResetDemo()" title="Borra las ventas actuales y vuelve a cargar los 8 medicamentos de prueba." class="bg-red-50 hover:bg-red-100 text-red-700 font-semibold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
             <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Resetear Datos de Prueba
           </button>
         </div>
@@ -397,15 +378,68 @@
         </div>
       </div>
 
-      <!-- Today's Sales List -->
+      <!-- NEW: Detailed Sales Report (What was sold today) -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-4 border-b border-slate-100 flex items-center justify-between gap-2">
+          <div>
+            <h3 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+              <i data-lucide="clipboard-list" class="w-4 h-4 text-brand-700"></i> Reporte de Ventas Detallado (Qué se vendió hoy)
+            </h3>
+            <p class="text-[11px] text-slate-500">Resumen agrupado por medicamento y presentación vendida.</p>
+          </div>
+          <button onclick="exportSalesDetailCSV()" title="Descarga en CSV cada medicamento vendido con su presentación, cantidad y total." class="text-xs font-semibold text-brand-700 hover:underline whitespace-nowrap">Exportar Detalle CSV</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-500 uppercase font-bold border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-2.5">Medicamento</th>
+                <th class="px-3 py-2.5">Presentación</th>
+                <th class="px-3 py-2.5 text-center">Cant.</th>
+                <th class="px-3 py-2.5 text-center">Unid. Tot.</th>
+                <th class="px-4 py-2.5 text-right">Total (C$)</th>
+              </tr>
+            </thead>
+            <tbody id="corte-sales-detail-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- NEW: Purchases / Batch Entries Report (Supplier & Invoice) -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-4 border-b border-slate-100 flex items-center justify-between gap-2">
+          <div>
+            <h3 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+              <i data-lucide="truck" class="w-4 h-4 text-brand-700"></i> Reporte de Ingresos / Compras a Proveedores
+            </h3>
+            <p class="text-[11px] text-slate-500">Historial de lotes ingresados con proveedor, N° de factura y costo.</p>
+          </div>
+          <button onclick="exportEntriesCSV()" title="Descarga en CSV el historial de entradas con proveedor, factura, lote y costo." class="text-xs font-semibold text-brand-700 hover:underline whitespace-nowrap">Exportar Ingresos CSV</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-500 uppercase font-bold border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-2.5">Fecha</th>
+                <th class="px-3 py-2.5">Proveedor</th>
+                <th class="px-3 py-2.5">N° Factura</th>
+                <th class="px-3 py-2.5">Medicamento / Lote</th>
+                <th class="px-3 py-2.5 text-center">Cantidad</th>
+                <th class="px-4 py-2.5 text-right">Costo Total</th>
+              </tr>
+            </thead>
+            <tbody id="corte-entries-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Today's Tickets List -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <div class="p-4 border-b border-slate-100 flex items-center justify-between">
-          <span class="font-bold text-slate-800 text-sm">Ventas completadas hoy</span>
-          <button onclick="exportSalesCSV()" class="text-xs font-semibold text-brand-700 hover:underline">Exportar CSV</button>
+          <span class="font-bold text-slate-800 text-sm">Tickets completados hoy</span>
+          <button onclick="exportSalesCSV()" title="Descarga en CSV el resumen de cada ticket vendido." class="text-xs font-semibold text-brand-700 hover:underline">Exportar Tickets CSV</button>
         </div>
-        <div id="corte-sales-list" class="divide-y divide-slate-100">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="corte-sales-list" class="divide-y divide-slate-100"></div>
       </div>
     </section>
 
@@ -447,23 +481,6 @@
       </button>
     </div>
   </nav>
-
-  <!-- ===================== MODAL: PRESENTATION PICKER (Barcode Match) ===================== -->
-  <div id="modal-picker" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl shadow-xl p-5 space-y-4">
-      <div class="flex items-start justify-between">
-        <div>
-          <h3 id="picker-title" class="font-extrabold text-lg text-slate-800"></h3>
-          <p id="picker-subtitle" class="text-xs text-slate-500"></p>
-        </div>
-        <button onclick="closeModal('modal-picker')" class="p-1.5 text-slate-400 hover:bg-slate-100 rounded-lg">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div class="text-xs bg-emerald-50 text-emerald-800 px-3 py-2 rounded-xl font-medium" id="picker-stock-info"></div>
-      <div id="picker-options" class="space-y-2"></div>
-    </div>
-  </div>
 
   <!-- ===================== MODAL: PRODUCT ADD/EDIT ===================== -->
   <div id="modal-product" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-3">
@@ -514,20 +531,19 @@
             <input type="number" id="pf-cost-box" min="0" step="0.01" value="0" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Precio Caja *</label>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">P. Venta Caja *</label>
             <input type="number" id="pf-price-box" min="0" step="0.01" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Precio Blíster *</label>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">P. Venta Blíster *</label>
             <input type="number" id="pf-price-blister" min="0" step="0.01" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Precio Unidad *</label>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">P. Venta Unidad *</label>
             <input type="number" id="pf-price-unit" min="0" step="0.01" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
           </div>
         </div>
 
-        <!-- Initial Stock & Expiry (shown when creating a new product) -->
         <div id="pf-initial-stock-section" class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 space-y-2">
           <p class="text-[11px] font-bold text-emerald-900">Stock Inicial y Vencimiento (opcional)</p>
           <div class="grid grid-cols-3 gap-2">
@@ -557,7 +573,7 @@
     </div>
   </div>
 
-  <!-- ===================== MODAL: BATCH ENTRY ===================== -->
+  <!-- ===================== MODAL: BATCH ENTRY (WITH SUPPLIER & INVOICE) ===================== -->
   <div id="modal-batch" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-3">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-xl">
       <div class="p-4 border-b border-slate-100 flex items-center justify-between">
@@ -570,6 +586,16 @@
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">Producto *</label>
           <select id="bf-product" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white focus:ring-2 focus:ring-brand-600"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Proveedor</label>
+            <input type="text" id="bf-supplier" placeholder="Ej: Distribuidora Central" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">N° Factura</label>
+            <input type="text" id="bf-invoice" placeholder="Ej: FAC-00123" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none" />
+          </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -619,9 +645,7 @@
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <div id="print-area" class="p-5 font-mono text-xs text-slate-900 bg-white mx-auto w-58mm">
-        <!-- Rendered by JS -->
-      </div>
+      <div id="print-area" class="p-5 font-mono text-xs text-slate-900 bg-white mx-auto w-58mm"></div>
       <div class="p-3 bg-slate-50 border-t border-slate-200 flex gap-2">
         <button onclick="window.print()" class="flex-1 bg-brand-700 hover:bg-brand-800 text-white font-bold py-2.5 rounded-xl text-sm flex items-center justify-center gap-2">
           <i data-lucide="printer" class="w-4 h-4"></i> Imprimir Ticket
@@ -651,18 +675,17 @@
   </div>
 
   <script>
-    /* ============================================================
-       STATE & PERSISTENCE (localStorage)
-       ============================================================ */
     const STORAGE_KEYS = {
       products: 'farmacia_roman_products_v2',
       batches: 'farmacia_roman_batches_v2',
-      sales: 'farmacia_roman_sales_v2'
+      sales: 'farmacia_roman_sales_v2',
+      entries: 'farmacia_roman_entries_v2'
     };
 
     let products = [];
     let batches = [];
     let sales = [];
+    let batchEntries = [];
     let cart = [];
     let currentTab = 'caja';
     let invFilter = 'todos';
@@ -720,9 +743,6 @@
       openModal('modal-confirm');
     }
 
-    /* ============================================================
-       PRELOADED 8 NICARAGUAN PHARMACY MEDICINES
-       ============================================================ */
     function loadDemoData() {
       products = [
         { id: 'p1', barcode: '7441001001', name: 'Acetaminofén 500mg (Paracetamol)', generic: 'Acetaminofén / Paracetamol', presentation: 'Tabletas 500mg', unitsPerBox: 100, unitsPerBlister: 10, costPerBox: 180, priceBox: 320, priceBlister: 35, priceUnit: 4, minStock: 30 },
@@ -735,20 +755,20 @@
         { id: 'p8', barcode: '7441001008', name: 'Suero Oral Electrolit Fresa 625ml', generic: 'Sales de rehidratación oral', presentation: 'Frasco 625ml', unitsPerBox: 1, unitsPerBlister: 1, costPerBox: 58, priceBox: 85, priceBlister: 85, priceUnit: 85, minStock: 6 }
       ];
 
-      // FEFO test batches: Ibuprofeno expiring in 20 days (🔴), Amoxicilina in 60 days (🟡)
       batches = [
-        { id: 'b1', productId: 'p1', lote: 'ACE-2701', expiryDate: addDaysISO(240), qtyUnits: 120, costPerUnit: 1.80 },
-        { id: 'b2', productId: 'p2', lote: 'IBU-CRIT', expiryDate: addDaysISO(20), qtyUnits: 40, costPerUnit: 2.20 },  // 🔴 20 días
-        { id: 'b2b', productId: 'p2', lote: 'IBU-2705', expiryDate: addDaysISO(310), qtyUnits: 100, costPerUnit: 2.20 }, // 🟢 respaldo
-        { id: 'b3', productId: 'p3', lote: 'AMX-WARN', expiryDate: addDaysISO(60), qtyUnits: 50, costPerUnit: 5.20 },  // 🟡 60 días
-        { id: 'b4', productId: 'p4', lote: 'LOS-2704', expiryDate: addDaysISO(210), qtyUnits: 60, costPerUnit: 4.33 },
-        { id: 'b5', productId: 'p5', lote: 'OME-2702', expiryDate: addDaysISO(180), qtyUnits: 30, costPerUnit: 3.67 },
-        { id: 'b6', productId: 'p6', lote: 'LOR-2708', expiryDate: addDaysISO(290), qtyUnits: 60, costPerUnit: 3.17 },
-        { id: 'b7', productId: 'p7', lote: 'MET-2709', expiryDate: addDaysISO(250), qtyUnits: 60, costPerUnit: 4.00 },
-        { id: 'b8', productId: 'p8', lote: 'ELE-2711', expiryDate: addDaysISO(220), qtyUnits: 12, costPerUnit: 58.00 }
+        { id: 'b1', productId: 'p1', lote: 'ACE-2701', expiryDate: addDaysISO(240), qtyUnits: 120, costPerUnit: 1.80, supplier: 'Inventario Inicial', invoice: 'INV-INI' },
+        { id: 'b2', productId: 'p2', lote: 'IBU-CRIT', expiryDate: addDaysISO(20), qtyUnits: 40, costPerUnit: 2.20, supplier: 'Inventario Inicial', invoice: 'INV-INI' },
+        { id: 'b2b', productId: 'p2', lote: 'IBU-2705', expiryDate: addDaysISO(310), qtyUnits: 100, costPerUnit: 2.20, supplier: 'Inventario Inicial', invoice: 'INV-INI' },
+        { id: 'b3', productId: 'p3', lote: 'AMX-WARN', expiryDate: addDaysISO(60), qtyUnits: 50, costPerUnit: 5.20, supplier: 'Inventario Inicial', invoice: 'INV-INI' },
+        { id: 'b4', productId: 'p4', lote: 'LOS-2704', expiryDate: addDaysISO(210), qtyUnits: 60, costPerUnit: 4.33, supplier: 'Inventario Inicial', invoice: 'INV-INI' },
+        { id: 'b5', productId: 'p5', lote: 'OME-2702', expiryDate: addDaysISO(180), qtyUnits: 30, costPerUnit: 3.67, supplier: 'Inventario Inicial', invoice: 'INV-INI' },
+        { id: 'b6', productId: 'p6', lote: 'LOR-2708', expiryDate: addDaysISO(290), qtyUnits: 60, costPerUnit: 3.17, supplier: 'Inventario Inicial', invoice: 'INV-INI' },
+        { id: 'b7', productId: 'p7', lote: 'MET-2709', expiryDate: addDaysISO(250), qtyUnits: 60, costPerUnit: 4.00, supplier: 'Inventario Inicial', invoice: 'INV-INI' },
+        { id: 'b8', productId: 'p8', lote: 'ELE-2711', expiryDate: addDaysISO(220), qtyUnits: 12, costPerUnit: 58.00, supplier: 'Inventario Inicial', invoice: 'INV-INI' }
       ];
 
       sales = [];
+      batchEntries = [];
       saveAll();
     }
 
@@ -756,6 +776,7 @@
       localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
       localStorage.setItem(STORAGE_KEYS.batches, JSON.stringify(batches));
       localStorage.setItem(STORAGE_KEYS.sales, JSON.stringify(sales));
+      localStorage.setItem(STORAGE_KEYS.entries, JSON.stringify(batchEntries));
     }
 
     function loadAll() {
@@ -763,11 +784,13 @@
         const p = localStorage.getItem(STORAGE_KEYS.products);
         const b = localStorage.getItem(STORAGE_KEYS.batches);
         const s = localStorage.getItem(STORAGE_KEYS.sales);
+        const en = localStorage.getItem(STORAGE_KEYS.entries);
         const parsedProducts = p ? JSON.parse(p) : null;
         if (Array.isArray(parsedProducts) && parsedProducts.length > 0 && b) {
           products = parsedProducts;
           batches = JSON.parse(b);
           sales = s ? JSON.parse(s) : [];
+          batchEntries = en ? JSON.parse(en) : [];
         } else {
           loadDemoData();
         }
@@ -806,9 +829,6 @@
         : 'bg-emerald-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full';
     }
 
-    /* ============================================================
-       NAVIGATION
-       ============================================================ */
     function switchTab(tab) {
       currentTab = tab;
       document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
@@ -849,9 +869,7 @@
       lucide.createIcons();
     }
 
-    /* ============================================================
-       TAB 1: CAJA (POS)
-       ============================================================ */
+    /* ===================== TAB 1: CAJA (POS) ===================== */
     const posSearchEl = document.getElementById('pos-search');
     const posDropdownEl = document.getElementById('pos-combobox-dropdown');
 
@@ -861,7 +879,6 @@
       renderPosComboBox();
     }
 
-    // Close ComboBox dropdown when clicking outside
     document.addEventListener('click', (e) => {
       const wrapper = document.getElementById('pos-combobox-wrapper');
       if (wrapper && !wrapper.contains(e.target)) {
@@ -930,11 +947,7 @@
         posDropdownEl.innerHTML = `
           <div class="p-4 text-center space-y-2.5 bg-amber-50/90">
             <p class="text-xs font-extrabold text-amber-900">⚠️ No se encontró ningún medicamento con «${escapedDisplay}»</p>
-            <button
-              type="button"
-              onclick="registerFromSearch('${escapedAttr}')"
-              class="inline-flex items-center justify-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white font-bold px-3.5 py-2 rounded-xl text-xs shadow-sm transition"
-            >
+            <button type="button" onclick="registerFromSearch('${escapedAttr}')" class="inline-flex items-center justify-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white font-bold px-3.5 py-2 rounded-xl text-xs shadow-sm transition">
               + Registrar como nuevo producto
             </button>
           </div>
@@ -1014,7 +1027,6 @@
       const grid = document.getElementById('pos-product-grid');
       const countEl = document.getElementById('pos-results-count');
 
-      // When search is EMPTY: keep Caja super clean, DO NOT show full catalog
       if (!q) {
         countEl.textContent = '';
         grid.innerHTML = `
@@ -1037,7 +1049,6 @@
       );
       countEl.textContent = `${filtered.length} coincidencia${filtered.length === 1 ? '' : 's'}`;
 
-      // When NO MATCHES: prominent warning banner + quick register button
       if (filtered.length === 0) {
         const escapedDisplay = rawQ.replace(/</g, '&lt;').replace(/>/g, '&gt;');
         const escapedAttr = rawQ.replace(/'/g, "\\'").replace(/"/g, '&quot;');
@@ -1045,12 +1056,8 @@
           <div class="col-span-full bg-amber-50 border border-amber-300 rounded-2xl p-5 text-center space-y-3 shadow-sm">
             <p class="text-sm font-extrabold text-amber-900">⚠️ No se encontró ningún medicamento con «${escapedDisplay}»</p>
             <p class="text-xs text-amber-800">Verifica el nombre, el principio activo o regístralo en tu catálogo.</p>
-            <button
-              onclick="registerFromSearch('${escapedAttr}')"
-              class="inline-flex items-center justify-center gap-2 bg-brand-700 hover:bg-brand-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-sm transition"
-            >
-              <i data-lucide="plus-circle" class="w-4 h-4"></i>
-              + Registrar como nuevo producto
+            <button onclick="registerFromSearch('${escapedAttr}')" class="inline-flex items-center justify-center gap-2 bg-brand-700 hover:bg-brand-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-sm transition">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> + Registrar como nuevo producto
             </button>
           </div>
         `;
@@ -1076,33 +1083,23 @@
                 Stock: ${formatStockBreakdown(stock, p)}
               </p>
             </div>
-
-            <!-- One-tap fractioned selling buttons -->
             <div class="grid ${isSingle ? 'grid-cols-1' : 'grid-cols-3'} gap-1.5 pt-2 border-t border-slate-100">
               ${isSingle ? `
-                <button
-                  ${stock < 1 ? 'disabled' : `onclick="addToCart('${p.id}', 'Unidad', 1, ${p.priceUnit})"`}
-                  class="py-2.5 px-2 rounded-xl text-[11px] font-bold transition ${stock < 1 ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-brand-50 text-brand-800 hover:bg-brand-700 hover:text-white border border-brand-200'}"
-                >
+                <button ${stock < 1 ? 'disabled' : `onclick="addToCart('${p.id}', 'Unidad', 1, ${p.priceUnit})"`}
+                  class="py-2.5 px-2 rounded-xl text-[11px] font-bold transition ${stock < 1 ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-brand-50 text-brand-800 hover:bg-brand-700 hover:text-white border border-brand-200'}">
                   Unidad • ${fmtC(p.priceUnit)}
                 </button>
               ` : `
-                <button
-                  ${stock < p.unitsPerBox ? 'disabled' : `onclick="addToCart('${p.id}', 'Caja', ${p.unitsPerBox}, ${p.priceBox})"`}
-                  class="py-2.5 px-1.5 rounded-xl text-[10px] font-bold transition leading-tight ${stock < p.unitsPerBox ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-700 hover:text-white border border-emerald-200'}"
-                >
+                <button ${stock < p.unitsPerBox ? 'disabled' : `onclick="addToCart('${p.id}', 'Caja', ${p.unitsPerBox}, ${p.priceBox})"`}
+                  class="py-2.5 px-1.5 rounded-xl text-[10px] font-bold transition leading-tight ${stock < p.unitsPerBox ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-700 hover:text-white border border-emerald-200'}">
                   Caja<br/><span class="font-extrabold">${fmtC(p.priceBox)}</span>
                 </button>
-                <button
-                  ${stock < p.unitsPerBlister ? 'disabled' : `onclick="addToCart('${p.id}', 'Blíster', ${p.unitsPerBlister}, ${p.priceBlister})"`}
-                  class="py-2.5 px-1.5 rounded-xl text-[10px] font-bold transition leading-tight ${stock < p.unitsPerBlister ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-teal-50 text-teal-800 hover:bg-teal-700 hover:text-white border border-teal-200'}"
-                >
+                <button ${stock < p.unitsPerBlister ? 'disabled' : `onclick="addToCart('${p.id}', 'Blíster', ${p.unitsPerBlister}, ${p.priceBlister})"`}
+                  class="py-2.5 px-1.5 rounded-xl text-[10px] font-bold transition leading-tight ${stock < p.unitsPerBlister ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-teal-50 text-teal-800 hover:bg-teal-700 hover:text-white border border-teal-200'}">
                   Blíster<br/><span class="font-extrabold">${fmtC(p.priceBlister)}</span>
                 </button>
-                <button
-                  ${stock < 1 ? 'disabled' : `onclick="addToCart('${p.id}', 'Unidad', 1, ${p.priceUnit})"`}
-                  class="py-2.5 px-1.5 rounded-xl text-[10px] font-bold transition leading-tight ${stock < 1 ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-slate-100 text-slate-800 hover:bg-slate-800 hover:text-white border border-slate-200'}"
-                >
+                <button ${stock < 1 ? 'disabled' : `onclick="addToCart('${p.id}', 'Unidad', 1, ${p.priceUnit})"`}
+                  class="py-2.5 px-1.5 rounded-xl text-[10px] font-bold transition leading-tight ${stock < 1 ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-slate-100 text-slate-800 hover:bg-slate-800 hover:text-white border border-slate-200'}">
                   Unidad<br/><span class="font-extrabold">${fmtC(p.priceUnit)}</span>
                 </button>
               `}
@@ -1112,6 +1109,7 @@
       }).join('');
       lucide.createIcons();
     }
+
     function renderCart() {
       const container = document.getElementById('cart-items');
       const totalItems = cart.reduce((s, c) => s + c.qty, 0);
@@ -1149,7 +1147,7 @@
     }
 
     function downloadBackupJSON() {
-      const payload = JSON.stringify({ products, batches, sales, exportedAt: new Date().toISOString() }, null, 2);
+      const payload = JSON.stringify({ products, batches, sales, batchEntries, exportedAt: new Date().toISOString() }, null, 2);
       downloadFile(payload, `farmacia_roman_backup_${new Date().toISOString().split('T')[0]}.json`, 'application/json');
       showToast('Respaldo JSON descargado.');
     }
@@ -1165,6 +1163,7 @@
             products = data.products;
             batches = data.batches;
             sales = Array.isArray(data.sales) ? data.sales : [];
+            batchEntries = Array.isArray(data.batchEntries) ? data.batchEntries : [];
             saveAll();
             clearCart();
             renderAll();
@@ -1189,9 +1188,7 @@
       });
     }
 
-    /* ============================================================
-       TAB 3: PRODUCTOS (CRUD MANUAL)
-       ============================================================ */
+    /* ===================== TAB 3: PRODUCTOS ===================== */
     function openProductModal(id = null) {
       const form = document.getElementById('form-product');
       form.reset();
@@ -1253,19 +1250,37 @@
         const newId = 'p-' + Date.now();
         products.unshift({ id: newId, ...data });
 
-        // Create initial batch if stock > 0
         const initQty = parseInt(document.getElementById('pf-init-qty').value, 10) || 0;
         const initMode = document.getElementById('pf-init-mode').value;
         const initExpiry = document.getElementById('pf-init-expiry').value || addDaysISO(365);
         if (initQty > 0) {
           const qtyUnits = initMode === 'cajas' ? initQty * unitsPerBox : initQty;
+          const costPerUnit = unitsPerBox > 0 ? costPerBox / unitsPerBox : 0;
+          const loteName = 'INICIAL-' + new Date().getFullYear();
           batches.push({
             id: 'b-' + Date.now(),
             productId: newId,
-            lote: 'INICIAL-' + new Date().getFullYear(),
+            lote: loteName,
             expiryDate: initExpiry,
             qtyUnits,
-            costPerUnit: unitsPerBox > 0 ? costPerBox / unitsPerBox : 0
+            costPerUnit,
+            supplier: 'Stock Inicial',
+            invoice: 'S/F'
+          });
+          batchEntries.unshift({
+            id: 'e-' + Date.now(),
+            date: new Date().toISOString(),
+            productId: newId,
+            productName: data.name,
+            supplier: 'Stock Inicial',
+            invoice: 'S/F',
+            lote: loteName,
+            expiryDate: initExpiry,
+            mode: initMode,
+            qtyEntered: initQty,
+            qtyUnits,
+            costPerUnit,
+            totalCost: qtyUnits * costPerUnit
           });
         }
         showToast(`"${data.name}" agregado correctamente.`);
@@ -1320,7 +1335,7 @@
             <td class="px-3 py-3 font-mono text-[11px] text-slate-600">${p.barcode || '—'}</td>
             <td class="px-3 py-3 font-semibold ${stock <= p.minStock ? 'text-red-600' : 'text-slate-700'}">${stock} u</td>
             <td class="px-3 py-3 text-[11px] text-slate-700">
-              Caja: <strong>${fmtC(p.priceBox)}</strong><br/>
+              P. Venta Caja: <strong>${fmtC(p.priceBox)}</strong><br/>
               Blíster: <strong>${fmtC(p.priceBlister)}</strong> • Und: <strong>${fmtC(p.priceUnit)}</strong>
             </td>
             <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
@@ -1332,9 +1347,7 @@
       }).join('');
     }
 
-    /* ============================================================
-       CART & CHECKOUT FUNCTIONS
-       ============================================================ */
+    /* ===================== CART & CHECKOUT ===================== */
     function getCartTotal() {
       return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
     }
@@ -1426,7 +1439,6 @@
       }
       const customer = document.getElementById('cart-customer').value.trim() || 'Cliente General';
 
-      // Deduct stock using FEFO (First Expired, First Out)
       let totalCost = 0;
       cart.forEach(item => {
         let needed = item.unitsPerItem * item.qty;
@@ -1461,9 +1473,7 @@
       showToast(`Venta ${sale.id} registrada con éxito.`);
     }
 
-    /* ============================================================
-       RECEIPT PREVIEW & THERMAL PRINT (58mm / 80mm)
-       ============================================================ */
+    /* ===================== RECEIPT PREVIEW & PRINT ===================== */
     function setReceiptWidth(w) {
       const area = document.getElementById('print-area');
       const b58 = document.getElementById('rw-58');
@@ -1517,9 +1527,7 @@
       openModal('modal-receipt');
     }
 
-    /* ============================================================
-       TAB 2: INVENTARIO (FEFO)
-       ============================================================ */
+    /* ===================== TAB 2: INVENTARIO (FEFO) ===================== */
     function setInvFilter(f) {
       invFilter = f;
       document.querySelectorAll('.inv-filter-btn').forEach(btn => {
@@ -1545,6 +1553,8 @@
       const productId = document.getElementById('bf-product').value;
       const p = products.find(x => x.id === productId);
       if (!p) return;
+      const supplier = document.getElementById('bf-supplier').value.trim() || 'No especificado';
+      const invoice = document.getElementById('bf-invoice').value.trim() || 'S/F';
       const lote = document.getElementById('bf-lote').value.trim();
       const expiryDate = document.getElementById('bf-expiry').value;
       const mode = document.getElementById('bf-mode').value;
@@ -1558,12 +1568,31 @@
         lote,
         expiryDate,
         qtyUnits,
-        costPerUnit: unitCost
+        costPerUnit: unitCost,
+        supplier,
+        invoice
       });
+
+      batchEntries.unshift({
+        id: 'e-' + Date.now(),
+        date: new Date().toISOString(),
+        productId,
+        productName: p.name,
+        supplier,
+        invoice,
+        lote,
+        expiryDate,
+        mode,
+        qtyEntered: qty,
+        qtyUnits,
+        costPerUnit: unitCost,
+        totalCost: qtyUnits * unitCost
+      });
+
       saveAll();
       closeModal('modal-batch');
       renderAll();
-      showToast(`Lote ${lote} registrado (+${qtyUnits} u).`);
+      showToast(`Lote ${lote} registrado (+${qtyUnits} u) • ${supplier}.`);
     }
 
     function renderInventory() {
@@ -1607,6 +1636,7 @@
               <div class="font-bold text-sm text-slate-800 truncate">${p.name}</div>
               <div class="text-[11px] text-brand-700 font-semibold">${p.generic}</div>
               <div class="text-[11px] text-slate-500 mt-1">Lote: <strong>${b.lote}</strong> • Vence: <strong>${b.expiryDate}</strong></div>
+              ${b.supplier ? `<div class="text-[11px] text-slate-500">Prov: <strong>${b.supplier}</strong> • Fact: <strong>${b.invoice || 'S/F'}</strong></div>` : ''}
               <div class="text-xs font-extrabold text-slate-800 mt-1">${formatStockBreakdown(b.qtyUnits, p)}</div>
             </div>
             <span class="shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full ${badge.cls}">${badge.label}</span>
@@ -1615,9 +1645,7 @@
       }).join('');
     }
 
-    /* ============================================================
-       TAB 4: CORTE DE CAJA & REPORTES
-       ============================================================ */
+    /* ===================== TAB 4: CORTE & REPORTES ===================== */
     function renderCorte() {
       const todayStr = new Date().toISOString().split('T')[0];
       document.getElementById('corte-date-label').textContent = new Date().toLocaleDateString('es-NI', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
@@ -1646,7 +1674,56 @@
         ? `<p class="text-slate-400">Todo el stock está en nivel normal.</p>`
         : lowList.map(p => `<div class="flex justify-between items-center bg-slate-50 px-2.5 py-1.5 rounded-lg"><span>⚠️ <strong>${p.name}</strong></span><span class="font-bold text-red-600">${getProductStock(p.id)} u</span></div>`).join('');
 
-      // Today's sales history
+      // Detailed Sales Report (Grouped by Product + Presentation)
+      const detailMap = {};
+      todaySales.forEach(s => {
+        s.items.forEach(item => {
+          const key = `${item.name}__${item.type}`;
+          if (!detailMap[key]) {
+            detailMap[key] = { name: item.name, type: item.type, qty: 0, units: 0, total: 0 };
+          }
+          detailMap[key].qty += item.qty;
+          detailMap[key].units += item.qty * (item.unitsPerItem || 1);
+          detailMap[key].total += item.price * item.qty;
+        });
+      });
+      const detailRows = Object.values(detailMap).sort((a, b) => b.total - a.total);
+      const detailBody = document.getElementById('corte-sales-detail-body');
+      if (detailRows.length === 0) {
+        detailBody.innerHTML = `<tr><td colspan="5" class="px-4 py-6 text-center text-slate-400">Aún no se han vendido productos hoy.</td></tr>`;
+      } else {
+        detailBody.innerHTML = detailRows.map(r => `
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-2.5 font-bold text-slate-800">${r.name}</td>
+            <td class="px-3 py-2.5 text-slate-600">${r.type}</td>
+            <td class="px-3 py-2.5 text-center font-bold">${r.qty}</td>
+            <td class="px-3 py-2.5 text-center text-slate-500">${r.units} u</td>
+            <td class="px-4 py-2.5 text-right font-extrabold text-brand-700">${fmtC(r.total)}</td>
+          </tr>
+        `).join('');
+      }
+
+      // Purchases / Batch Entries Report
+      const entriesBody = document.getElementById('corte-entries-body');
+      if (batchEntries.length === 0) {
+        entriesBody.innerHTML = `<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">No hay ingresos de lotes registrados. Usa "+ Ingresar Lote" en Inventario para registrar proveedor y factura.</td></tr>`;
+      } else {
+        entriesBody.innerHTML = batchEntries.slice(0, 50).map(e => `
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-2.5 text-slate-500 whitespace-nowrap">${new Date(e.date).toLocaleDateString('es-NI')}</td>
+            <td class="px-3 py-2.5 font-semibold text-slate-800">${e.supplier}</td>
+            <td class="px-3 py-2.5 font-mono text-[11px] text-slate-600">${e.invoice}</td>
+            <td class="px-3 py-2.5">
+              <div class="font-bold text-slate-800">${e.productName}</div>
+              <div class="text-[10px] text-slate-500">Lote: ${e.lote} • Vence: ${e.expiryDate}</div>
+            </td>
+            <td class="px-3 py-2.5 text-center text-slate-700">${e.qtyEntered} ${e.mode} (${e.qtyUnits} u)</td>
+            <td class="px-4 py-2.5 text-right font-extrabold text-slate-800">${fmtC(e.totalCost)}</td>
+          </tr>
+        `).join('');
+      }
+
+      // Today's sales tickets
       const salesListEl = document.getElementById('corte-sales-list');
       if (todaySales.length === 0) {
         salesListEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Aún no hay ventas registradas hoy.</div>`;
@@ -1666,9 +1743,7 @@
       }
     }
 
-    /* ============================================================
-       CSV EXPORT / IMPORT HELPERS
-       ============================================================ */
+    /* ===================== CSV EXPORT / IMPORT HELPERS ===================== */
     function downloadFile(content, filename, type) {
       const blob = new Blob([content], { type });
       const url = URL.createObjectURL(blob);
@@ -1698,8 +1773,49 @@
         s.id, s.date, `"${(s.customer || '').replace(/"/g, '""')}"`,
         s.total.toFixed(2), (s.cost || 0).toFixed(2), (s.total - (s.cost || 0)).toFixed(2)
       ].join(',')).join('\n');
-      downloadFile(header + rows, 'farmacia_roman_ventas.csv', 'text/csv;charset=utf-8;');
-      showToast('Ventas CSV exportadas.');
+      downloadFile(header + rows, 'farmacia_roman_tickets.csv', 'text/csv;charset=utf-8;');
+      showToast('Tickets CSV exportados.');
+    }
+
+    function exportSalesDetailCSV() {
+      const header = 'ticket,fecha,cliente,medicamento,presentacion,cantidad,unidades_totales,precio_unitario,total\n';
+      const rows = [];
+      sales.forEach(s => {
+        s.items.forEach(i => {
+          rows.push([
+            s.id,
+            s.date.split('T')[0],
+            `"${(s.customer || '').replace(/"/g, '""')}"`,
+            `"${(i.name || '').replace(/"/g, '""')}"`,
+            i.type,
+            i.qty,
+            i.qty * (i.unitsPerItem || 1),
+            i.price.toFixed(2),
+            (i.price * i.qty).toFixed(2)
+          ].join(','));
+        });
+      });
+      downloadFile(header + rows.join('\n'), 'farmacia_roman_ventas_detalle.csv', 'text/csv;charset=utf-8;');
+      showToast('Reporte detallado de ventas CSV exportado.');
+    }
+
+    function exportEntriesCSV() {
+      const header = 'fecha,proveedor,factura,medicamento,lote,vencimiento,tipo,cantidad,unidades_totales,costo_unidad,costo_total\n';
+      const rows = batchEntries.map(e => [
+        e.date.split('T')[0],
+        `"${(e.supplier || '').replace(/"/g, '""')}"`,
+        `"${(e.invoice || '').replace(/"/g, '""')}"`,
+        `"${(e.productName || '').replace(/"/g, '""')}"`,
+        `"${(e.lote || '').replace(/"/g, '""')}"`,
+        e.expiryDate,
+        e.mode,
+        e.qtyEntered,
+        e.qtyUnits,
+        Number(e.costPerUnit || 0).toFixed(2),
+        Number(e.totalCost || 0).toFixed(2)
+      ].join(',')).join('\n');
+      downloadFile(header + rows, 'farmacia_roman_ingresos_proveedores.csv', 'text/csv;charset=utf-8;');
+      showToast('Reporte de ingresos a proveedores CSV exportado.');
     }
 
     function importProductsCSV(event) {
@@ -1741,9 +1857,6 @@
       event.target.value = '';
     }
 
-    /* ============================================================
-       APP INITIALIZATION
-       ============================================================ */
     loadAll();
     switchTab('caja');
   </script>
